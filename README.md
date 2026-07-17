@@ -89,12 +89,12 @@ target=hackers_pt_br.srt
 cue_size=100
 ```
 
-| Key         | Meaning                                                              |
-|-------------|-----------------------------------------------------------------------|
-| `folder`    | Project folder for this movie (relative path)                        |
-| `subtitle`  | Source `.srt` filename, must exist at `folder/subtitle/`, with extension |
-| `target`    | Final merged filename, written to `folder/outputs/`                  |
-| `cue_size`  | How many cues per task (default 100 if omitted)                      |
+| Key        | Meaning                                                                  |
+|------------|--------------------------------------------------------------------------|
+| `folder`   | Project folder for this movie (relative path)                            |
+| `subtitle` | Source `.srt` filename, must exist at `folder/subtitle/`, with extension |
+| `target`   | Final merged filename, written to `folder/outputs/`                      |
+| `cue_size` | How many cues per task (default 100 if omitted)                          |
 
 Smaller `cue_size` = more, cheaper individual calls, more files to run
 manually. Larger `cue_size` = fewer calls, but higher risk of a model
@@ -106,14 +106,17 @@ starting point.
 ```bash
 ./generate_tasks.sh hackers/config.conf      # macOS/Linux
 ```
+
 ```powershell
 .\generate_tasks.ps1 -ConfigFile hackers\config.conf   # Windows
 ```
+
 ```bash
 python3 generate_tasks.py hackers/config.conf   # any OS with Python 3
 ```
 
 This will:
+
 - Locate every cue in your source file by its actual **line position**
   (not by assuming index numbers are sequential — real subtitle files
   sometimes have gaps or reused numbers after edits)
@@ -133,9 +136,11 @@ X and Y", so it can't get confused by the gap.
 
 **Before running on a real file**, sanity-check that cues were actually
 found:
+
 ```bash
 grep -c -- '-->' hackers/subtitle/hackers_en_us.srt
 ```
+
 This should roughly match the "Found N cues" line the script prints. It
 can be off if the file has unusual formatting (e.g. an arrow character
 appearing inside dialogue text, which is rare but does happen with some
@@ -153,6 +158,7 @@ setup, same flags on all three:
 python3 run_translation.py hackers       # any OS with Python 3
 ./run_translation.sh hackers             # macOS/Linux, bash only
 ```
+
 ```powershell
 .\run_translation.ps1 hackers            # Windows, PowerShell only
 ```
@@ -162,16 +168,17 @@ Both need `opencode` on your `PATH` and must be run from the project root
 you're running from elsewhere. Useful options (Python/bash use
 `--flag-name`, PowerShell uses `-FlagName`):
 
-| Python / bash | PowerShell | Purpose |
-|---|---|---|
-| `--dry-run` | `-DryRun` | Print what would run without calling `opencode` |
-| `--start-at N` | `-StartAt N` | Resume from task N (e.g. after a chunk fails and you want to retry from there without redoing earlier ones) |
-| `--continue-on-error` | `-ContinueOnError` | Keep going past a failed task instead of stopping |
-| `--delay N` | `-Delay N` | Wait N seconds between tasks (useful if you're rate-limited) |
-| `--opencode-bin PATH` | `-OpencodeBin PATH` | Use a specific `opencode` executable instead of the one on `PATH` |
+| Python / bash         | PowerShell          | Purpose                                                                                                     |
+|-----------------------|---------------------|-------------------------------------------------------------------------------------------------------------|
+| `--dry-run`           | `-DryRun`           | Print what would run without calling `opencode`                                                             |
+| `--start-at N`        | `-StartAt N`        | Resume from task N (e.g. after a chunk fails and you want to retry from there without redoing earlier ones) |
+| `--continue-on-error` | `-ContinueOnError`  | Keep going past a failed task instead of stopping                                                           |
+| `--delay N`           | `-Delay N`          | Wait N seconds between tasks (useful if you're rate-limited)                                                |
+| `--opencode-bin PATH` | `-OpencodeBin PATH` | Use a specific `opencode` executable instead of the one on `PATH`                                           |
 
 By default, if a task exits with an error, the script **stops immediately**
 and tells you exactly how to resume:
+
 ```
 Stopping. Once fixed, resume with:
   python3 run_translation.py hackers --start-at 2
