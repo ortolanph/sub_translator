@@ -116,7 +116,7 @@ while ($pos -lt $totalCues) {
     Write-Host "Created $taskDir/task$padded.md ($cueCount cues, index $firstCueIndex-$lastCueIndex, lines $startLine-$endLine)"
 
     $sourceList  += "- ``$folder/outputs/$chunkOutput``"
-    $summaryRows += "| $taskNum | $cueCount | $firstCueIndex–$lastCueIndex | lines $startLine–$endLine | $chunkOutput |"
+    $summaryRows += "| $taskNum | $cueCount | $firstCueIndex-$lastCueIndex | lines $startLine-$endLine | $chunkOutput |"
     $runPrompts  += "Could you run the task $folder/tasks/task$taskNum/task$padded.md?"
 
     $taskNum++
@@ -141,11 +141,11 @@ $runPrompts += "Could you run the task $joinerDir/task-joiner.md?"
 # --- Summary file --------------------------------------------------------
 $summaryFile = Join-Path $folder "RUN_ORDER.md"
 $summaryLines = @()
-$summaryLines += "# Run order — $folder"
+$summaryLines += "# Run order - $folder"
 $summaryLines += ""
 $summaryLines += "Generated from ``$ConfigFile`` on $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')."
 $summaryLines += ""
-$summaryLines += "Source: ``$sourcePath`` — $totalCues cues, $totalLines lines, chunked at $cueSize cues/task."
+$summaryLines += "Source: ``$sourcePath`` - $totalCues cues, $totalLines lines, chunked at $cueSize cues/task."
 $summaryLines += ""
 $summaryLines += "| Task | Cues | Source index range | File lines | Output file |"
 $summaryLines += "|------|------|---------------------|------------|-------------|"
