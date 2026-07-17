@@ -1,0 +1,9 @@
+*/.git/*
+.git/*
+*/.idea/*
+.idea/*
+*/.DS_Store
+.DS_Store
+.gitignore
+zip-exclude.lst
+pack.sh
